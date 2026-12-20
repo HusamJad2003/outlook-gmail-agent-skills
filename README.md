@@ -28,3 +28,5 @@ cd outlook-gmail-agent-skills
 - [`data/research_catalogs/outlook-gmail-agent-skills_youtube_catalog.csv`](data/research_catalogs/outlook-gmail-agent-skills_youtube_catalog.csv) (`118` videos)
 
 MIT License © 2026 **Husam Jad** · `husam.jad@outlook.com`
+
+> **Guide PDF (EN + AR RTL):** [`docs/outlook-gmail-agent-skills_Guide.pdf`](docs/outlook-gmail-agent-skills_Guide.pdf)
