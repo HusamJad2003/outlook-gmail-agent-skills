@@ -1,15 +1,21 @@
 ---
 name: gmail-filters-gcal-and-apps-script
-description: Gmail labels/filters, Google Calendar API, MailApp/GmailApp batching (100/1,500 daily quotas) & Apps Script.
+description: Gmail filters, labels, Google Calendar sync, and quota-safe Apps Script email automation.
 ---
 
-# gmail-filters-gcal-and-apps-script *(v1.0.0 — Experimental)*
+# gmail-filters-gcal-and-apps-script *(v1.1.0 — Experimental)*
 
-Gmail labels/filters, Google Calendar API, MailApp/GmailApp batching (100/1,500 daily quotas) & Apps Script.
+Organize **Gmail** and **Google Calendar** with high-signal filters/labels, **Apps Script** digests (`MailApp`/`GmailApp`), and **daily quota safety guards**.
 
-## Core Dual-Platform Rules (Microsoft ↔ Google)
-Always default to **draft-first (`Display`)** before sending external mail! On multi-account Outlook explicitly bind `SendUsingAccount`/`store_id`. Respect Gmail/MailApp caps (`100` consumer / `1,500` Workspace recipients/day). Store OAuth/tokens strictly in secret stores.
+## When to Use
+- Zero-inbox Gmail label pipelines, scheduled daily digests, Calendar invite workflows, or Sheet-triggered Gmail drafts.
 
-## Official References & Siblings
-- [playbook-and-videos.md](./references/playbook-and-videos.md)
-- Ecosystem Index: [`../../docs/guides/OFFICE_ECOSYSTEM_INDEX.md`](../../docs/guides/OFFICE_ECOSYSTEM_INDEX.md)
+## Hard Engineering & Safety Guards
+- **ALWAYS** check `MailApp.getRemainingDailyQuota()` and enforce a safety cap (`<=90` consumer / `<=1,400` Workspace) via `PropertiesService` before loops, wrap triggers in `LockService`, and default to **`GmailApp.createDraft()`** before sending externally!
+- **ALWAYS** escape untrusted subject/sender strings before inserting into `htmlBody`, read recipient/query configs from `ScriptProperties` (zero hardcoded emails/secrets), and wrap Arabic emails in `<div dir="rtl" style="text-align:right">`.
+- **NEVER** blindly auto-reply to bulk newsletters (`-from:noreply -list:*`) or run duplicate overlapping time-driven triggers.
+- **Verify:** Execute dry-run draft test, check `remaining` quota, verify Arabic RTL alignment & mobile readability.
+
+## References & Template
+- [playbook-and-videos.md](./references/playbook-and-videos.md) — Gmail quotas, filter operators, Calendar invites, troubleshooting & verified videos.
+- Starter: [`gmail_digest_safe.gs`](../../templates/gmail_digest_safe.gs)
