@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Email Signature Starter — Borderless Table (48px Icons)</title>
+</head>
+<body style="margin:0;padding:16px;background-color:#FFFFFF;">
+  <!--
+    Outlook Classic (Word HTML engine) + Gmail compatible borderless table signature.
+    - Pure HTML tables + inline CSS only (no flexbox, CSS grid, or <style> rules).
+    - Replace ALL {{PLACEHOLDER}} tokens before deploying to Outlook/Gmail settings.
+    - Recommended social/brand icon dimensions: 48x48 px (PNG/SVG fallback PNG)
+      to stay crisp on high-DPI displays without stretching in Outlook desktop.
+    - Cloud Signature Sync: In New Outlook / M365, recreate or copy-paste directly
+      inside Settings > Accounts > Signatures so it syncs across devices.
+    - ZERO personal data hardcoded in this starter template.
+  -->
+
+  <!-- ==================== ENGLISH LTR VARIANT (DEFAULT) ==================== -->
+  <table role="presentation" cellpadding="0" cellspacing="0" border="0" dir="ltr"
+         style="border-collapse:collapse;mso-table-lspace:0pt;mso-table-rspace:0pt;font-family:Segoe UI,Tahoma,Arial,sans-serif;font-size:13px;line-height:1.4;color:#0F172A;max-width:560px;">
+    <tr>
+      <!-- Avatar / Company Logo Slot (88px) -->
+      <td valign="top" style="padding:0 16px 0 0;border:0;border-right:3px solid #1B3A5C;width:88px;">
+        <img src="{{LOGO_OR_AVATAR_URL}}" alt="{{COMPANY_NAME}}" width="84" height="84"
+             style="display:block;border:0;outline:none;text-decoration:none;border-radius:6px;" />
+      </td>
+
+      <!-- Identity & Contact Details -->
+      <td valign="top" style="padding:0 0 0 16px;border:0;text-align:left;">
+        <table role="presentation" cellpadding="0" cellspacing="0" border="0"
+               style="border-collapse:collapse;mso-table-lspace:0pt;mso-table-rspace:0pt;">
+          <tr>
+            <td style="padding:0 0 2px 0;border:0;font-size:16px;font-weight:700;color:#1B3A5C;">
+              {{FULL_NAME}}
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:0 0 8px 0;border:0;font-size:12px;color:#475569;">
+              {{JOB_TITLE}} &nbsp;|&nbsp; <strong style="color:#0F172A;">{{COMPANY_NAME}}</strong>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:0 0 3px 0;border:0;font-size:12px;color:#334155;">
+              Tel: <a href="tel:{{PHONE_E164}}" style="color:#1B3A5C;text-decoration:none;">{{PHONE_DISPLAY}}</a>
+              &nbsp;|&nbsp;
+              Email: <a href="mailto:{{EMAIL_ADDRESS}}" style="color:#1B3A5C;text-decoration:none;">{{EMAIL_ADDRESS}}</a>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:0 0 10px 0;border:0;font-size:12px;color:#334155;">
+              Web: <a href="{{WEBSITE_URL}}" style="color:#1B3A5C;text-decoration:none;">{{WEBSITE_DISPLAY}}</a>
+            </td>
+          </tr>
+          <!-- 48px Social Icon Row (borderless nested table) -->
+          <tr>
+            <td style="padding:0;border:0;">
+              <table role="presentation" cellpadding="0" cellspacing="0" border="0"
+                     style="border-collapse:collapse;">
+                <tr>
+                  <td style="padding:0 8px 0 0;border:0;">
+                    <a href="{{LINKEDIN_URL}}" style="text-decoration:none;border:0;">
+                      <img src="{{ICON_LINKEDIN_48PX_URL}}" alt="LinkedIn" width="48" height="48"
+                           style="display:block;border:0;outline:none;text-decoration:none;" />
+                    </a>
+                  </td>
+                  <td style="padding:0 8px 0 0;border:0;">
+                    <a href="{{GITHUB_OR_PORTFOLIO_URL}}" style="text-decoration:none;border:0;">
+                      <img src="{{ICON_PORTFOLIO_48PX_URL}}" alt="Portfolio" width="48" height="48"
+                           style="display:block;border:0;outline:none;text-decoration:none;" />
+                    </a>
+                  </td>
+                  <td style="padding:0;border:0;">
+                    <a href="{{BOOKING_URL}}" style="text-decoration:none;border:0;">
+                      <img src="{{ICON_CALENDAR_48PX_URL}}" alt="Book a Meeting" width="48" height="48"
+                           style="display:block;border:0;outline:none;text-decoration:none;" />
+                    </a>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+
+  <!--
+    ==================== ARABIC RTL VARIANT (dir="rtl") ====================
+    To deploy an Arabic or right-to-left signature:
+    1. Uncomment the table below and remove the LTR table above.
+    2. Note the mirrored padding (logo moves to the right column with border-left).
+    3. Keep font-family ordered Segoe UI, Tahoma, Arial, sans-serif for Outlook Word engine.
+
+  <table role="presentation" cellpadding="0" cellspacing="0" border="0" dir="rtl"
+         style="border-collapse:collapse;mso-table-lspace:0pt;mso-table-rspace:0pt;font-family:Segoe UI,Tahoma,Arial,sans-serif;font-size:13px;line-height:1.5;color:#0F172A;max-width:560px;text-align:right;">
+    <tr>
+      <td valign="top" style="padding:0 0 0 16px;border:0;border-left:3px solid #1B3A5C;width:88px;">
+        <img src="{{LOGO_OR_AVATAR_URL}}" alt="{{COMPANY_NAME_AR}}" width="84" height="84"
+             style="display:block;border:0;outline:none;text-decoration:none;border-radius:6px;" />
+      </td>
+      <td valign="top" style="padding:0 16px 0 0;border:0;text-align:right;">
+        <table role="presentation" cellpadding="0" cellspacing="0" border="0" dir="rtl"
+               style="border-collapse:collapse;mso-table-lspace:0pt;mso-table-rspace:0pt;text-align:right;">
+          <tr>
+            <td style="padding:0 0 2px 0;border:0;font-size:16px;font-weight:700;color:#1B3A5C;">
+              {{FULL_NAME_AR}}
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:0 0 8px 0;border:0;font-size:12px;color:#475569;">
+              {{JOB_TITLE_AR}} &nbsp;|&nbsp; <strong style="color:#0F172A;">{{COMPANY_NAME_AR}}</strong>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:0 0 3px 0;border:0;font-size:12px;color:#334155;">
+              هاتف: <span dir="ltr"><a href="tel:{{PHONE_E164}}" style="color:#1B3A5C;text-decoration:none;">{{PHONE_DISPLAY}}</a></span>
+              &nbsp;|&nbsp;
+              البريد: <span dir="ltr"><a href="mailto:{{EMAIL_ADDRESS}}" style="color:#1B3A5C;text-decoration:none;">{{EMAIL_ADDRESS}}</a></span>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:0 0 10px 0;border:0;font-size:12px;color:#334155;">
+              الموقع: <span dir="ltr"><a href="{{WEBSITE_URL}}" style="color:#1B3A5C;text-decoration:none;">{{WEBSITE_DISPLAY}}</a></span>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:0;border:0;">
+              <table role="presentation" cellpadding="0" cellspacing="0" border="0" dir="rtl"
+                     style="border-collapse:collapse;">
+                <tr>
+                  <td style="padding:0 0 0 8px;border:0;">
+                    <a href="{{LINKEDIN_URL}}" style="text-decoration:none;border:0;">
+                      <img src="{{ICON_LINKEDIN_48PX_URL}}" alt="LinkedIn" width="48" height="48"
+                           style="display:block;border:0;outline:none;text-decoration:none;" />
+                    </a>
+                  </td>
+                  <td style="padding:0 0 0 8px;border:0;">
+                    <a href="{{GITHUB_OR_PORTFOLIO_URL}}" style="text-decoration:none;border:0;">
+                      <img src="{{ICON_PORTFOLIO_48PX_URL}}" alt="الموقع الشخصي" width="48" height="48"
+                           style="display:block;border:0;outline:none;text-decoration:none;" />
+                    </a>
+                  </td>
+                  <td style="padding:0;border:0;">
+                    <a href="{{BOOKING_URL}}" style="text-decoration:none;border:0;">
+                      <img src="{{ICON_CALENDAR_48PX_URL}}" alt="حجز اجتماع" width="48" height="48"
+                           style="display:block;border:0;outline:none;text-decoration:none;" />
+                    </a>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+  -->
+</body>
+</html>

@@ -11,8 +11,8 @@ $RepoRoot = Split-Path -Parent $PSScriptRoot
 $SkillsSrc = Join-Path $RepoRoot "skills"
 $PdfSrc = Join-Path $RepoRoot "docs\outlook-gmail-agent-skills_Guide.pdf"
 
-$dirs = Get-ChildItem -Path $SkillsSrc -Directory | Sort-Object Name
 $orchName = "outlook-gmail-orchestrator"
+$dirs = Get-ChildItem -Path $SkillsSrc -Directory | Sort-Object @{Expression={ $_.Name -ne $orchName }}, Name
 $installed = 0; $skipped = 0; $invalid = 0
 
 Write-Host "outlook-gmail-agent-skills Installer"

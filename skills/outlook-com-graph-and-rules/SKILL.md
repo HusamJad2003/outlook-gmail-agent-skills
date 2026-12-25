@@ -1,22 +1,26 @@
 ---
 name: outlook-com-graph-and-rules
-description: Outlook Classic COM VBA, explicit SendUsingAccount, Graph API, Rules, and Quick Steps.
+description: Classic Outlook COM VBA, explicit SendUsingAccount, Graph API, IMAP/App Passwords, Mail Merge, and .pst archive.
 ---
 
-# outlook-com-graph-and-rules *(v1.1.0 — Experimental)*
+# outlook-com-graph-and-rules *(v2.0.0 — Production)*
 
-Automate **Microsoft Outlook** safely across **Classic COM VBA**, **Microsoft Graph REST API**, inbox **Rules**, **Quick Steps**, and **Copilot triage**.
+Automate **Microsoft Outlook** safely across **Classic COM VBA**, **Microsoft Graph REST API**, **IMAP/SMTP accounts**, **Word Mail Merge**, **`.pst` backups**, and **Arabic RTL HTML** email bodies.
 
 ## When to Use
-- Multi-account Outlook drafting, automatic folder routing rules, scheduled emails, or Graph API mailbox integrations.
+- Multi-account Outlook drafting, `UnifiedInbox` VBA search, Graph API integrations, Gmail/Yahoo IMAP linking, Mail Merge with Word+Excel, Voting Buttons, or `401` login fixes.
 
 ## Hard Engineering & Safety Guards
-- **ALWAYS** resolve and bind **explicit `SendUsingAccount`** (COM) or `/users/{mailbox}/sendMail` (Graph) — **NEVER** rely on Outlook's default store on multi-account machines!
-- **ALWAYS** default to `.Save` + `.Display False` (human review draft-first), verify attachment existence before `.Attachments.Add`, keep `.bas` pure ASCII (`non_ascii=0`), and log dispatch actions to CSV.
-- **ALWAYS** note the **Classic vs. New Outlook** break: *New Outlook for Windows* does **not** expose desktop COM/VBA automation (`CreateObject("Outlook.Application")`) — use **Microsoft Graph API** or **Power Automate** instead!
-- **NEVER** hardcode real addresses, passwords, or OAuth client secrets inside scripts, or bypass SPF/DKIM/DMARC deliverability hygiene.
-- **Verify:** Run 1-message draft test confirming `From:`, `To:`, `HTMLBody` RTL rendering, and audit log row.
+- **Explicit Sender Binding:** ALWAYS resolve `SendUsingAccount` (COM) or `/users/{mailbox}` (Graph) — fail loudly if missing; NEVER fall back to default store.
+- **Draft-First & ASCII VBA:** Default to `.Save` + `.Display False`, verify attachments before `.Attachments.Add`, keep `.bas` pure ASCII (`non_ascii=0`), log dispatch rows to CSV.
+- **Classic vs. New Outlook:** *New Outlook for Windows* has NO COM/VBA server and breaks classic Word Mail Merge — switch to **Microsoft Graph API** or **Power Automate** instead.
+- **External Accounts:** Always enable IMAP and use an **App Password** (never primary password).
+- **Zero Secrets:** Never hardcode emails, passwords, or OAuth tokens in scripts.
+
+## Verify & Cross-Links
+- Run 1-message draft test confirming `From:`, `To:`, `HTMLBody` RTL rendering, and CSV log.
+- Inbox Zero/Signatures -> `outlook-gmail-inbox-zero-rules-and-signatures` · AI/Flows -> `outlook-gmail-ai-agents-and-workflows`.
 
 ## References & Template
-- [playbook-and-videos.md](./references/playbook-and-videos.md) — Classic vs New Outlook matrix, Graph API scopes, Rules, Arabic RTL HTML & troubleshooting.
+- [playbook-and-videos.md](./references/playbook-and-videos.md)
 - Starter: [`modOutlookDraftSafe.bas`](../../templates/modOutlookDraftSafe.bas)

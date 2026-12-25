@@ -1,29 +1,31 @@
 ---
 name: outlook-gmail-orchestrator
-description: Router and 6-Dim Discovery Gate for Microsoft Outlook and Gmail/Calendar automation.
+description: Router, Brand Signature DNA gate, and 5 High-Impact Questions for 6 Outlook & Gmail skills.
 ---
 
-# outlook-gmail-orchestrator *(v1.1.0 — Experimental)*
+# outlook-gmail-orchestrator *(v2.1.0 — Production)*
 
-Intake, sender-safety governance, and routing hub for **Microsoft Outlook (Classic COM / Graph)** and **Gmail / Google Calendar (Filters / Apps Script)**.
+Intake, **Brand Signature DNA**, human-craft communication governance, and routing hub for **Microsoft Outlook** and **Gmail / Google Calendar**.
 
-> **12-Repo Index:** [`OFFICE_ECOSYSTEM_INDEX.md`](../../docs/guides/OFFICE_ECOSYSTEM_INDEX.md)
+> **Docs:** [`DOCXNOTEBOOK_DISTILLED_PLAYBOOK.md`](../../docs/DOCXNOTEBOOK_DISTILLED_PLAYBOOK.md) · [`OFFICE_ECOSYSTEM_INDEX.md`](../../docs/guides/OFFICE_ECOSYSTEM_INDEX.md)
 
-## STOP & ASK — 6-Dimension Discovery Gate
-STOP before drafting rules, macros, or email scripts. Confirm in one concise message (skip ONLY on *"use defaults"*):
-1. **Platform & Client:** Classic Outlook Desktop (COM/VBA), New Outlook / M365 Graph, Gmail, or Dual-Platform?
-2. **Sender Account & Policy:** Which explicit `SendUsingAccount` / sender mailbox is authorized (never rely on default store!)?
-3. **Mode (Draft vs Send):** Always default to **Draft-First (`Display` / `createDraft`)**, or approved automated internal digest?
-4. **Volume & Quotas:** Messages/day (consumer Gmail `100` vs Workspace `1,500`; Exchange bursts) and throttling cadence?
-5. **Language, RTL & Signatures:** EN LTR, Arabic RTL (`dir="rtl"` HTML), or bilingual; attachment format (PDF/CSV)?
-6. **Automation Stack:** Outlook Rules / Quick Steps, VBA COM, Microsoft Graph, Power Automate, or Gmail Apps Script?
+## Auto-Inference + 5 High-Impact Questions
+First auto-infer language, LTR/RTL, inline-CSS email safety, and Classic/New client cues — confirm in **1 line**. Then ask only (skip on *"use defaults"*):
+1. **Outcome & Power Dynamic:** Board Escalation, Cold Pitch, Vendor Chase, Client Proposal, or Ops Digest?
+2. **Brand Voice & Logo DNA:** Share logo/brand hex so `brand_signature_builder.py` matches palette & WCAG AA contrast?
+3. **Sender & Draft-First Gate:** Which explicit `SendUsingAccount` / mailbox, and confirm Draft-First (`Display` / `createDraft`)?
+4. **Volume, Cooldown & Trigger:** Messages/day (`3–5` cold cap, `100`/`1,500` platform caps) and schedule/event trigger?
+5. **Audience Locale & Reading Context:** Mobile skim vs desktop formal, EN/AR BiDi, timezone (`Sun–Thu` vs `Mon–Fri`)?
 
-## Routing & Core Guards
-- **Outlook Desktop / COM / Graph / Rules** -> `outlook-com-graph-and-rules`.
-- **Gmail Filters / Google Calendar / Apps Script** -> `gmail-filters-gcal-and-apps-script`.
-- **ALWAYS** draft-first by default, bind sender account explicitly, obey daily quotas, and store IDs/tokens in `ScriptProperties` / env vars.
-- **Verify:** Inspect draft `From:` + `To:` + attachments + RTL HTML rendering before sending.
+## Anti-AI-Slop Communication Gate
+Ban *"I hope this email finds you well"* and fluffy preambles. Enforce a **concrete subject formula**, **1-line above-the-fold CTA**, dark-mode-safe AA signature contrast (`>=4.5:1`), and zero duplicates.
 
-## References & Templates
-- [playbook-and-videos.md](./references/playbook-and-videos.md) — Parity, quotas, deliverability rules & verified videos.
-- Starters: [`modOutlookDraftSafe.bas`](../../templates/modOutlookDraftSafe.bas) · [`gmail_digest_safe.gs`](../../templates/gmail_digest_safe.gs)
+## Routing Table (6 Skills)
+- **COM VBA, Graph API, Mail Merge, IMAP** -> `outlook-com-graph-and-rules`
+- **Gmail Filters, Labels, Apps Script Digests** -> `gmail-filters-gcal-and-apps-script`
+- **Inbox Zero, Quick Parts, Brand Signatures, Delay Send** -> `outlook-gmail-inbox-zero-rules-and-signatures`
+- **Calendar, Focus Time, Sheets<->GCal, Kanban** -> `outlook-gmail-calendar-and-task-automation`
+- **Copilot Studio, Power Automate, Gemini Flows, Anti-Ban** -> `outlook-gmail-ai-agents-and-workflows`
+
+## Reference
+- [playbook-and-videos.md](./references/playbook-and-videos.md)
